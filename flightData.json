@@ -1,5 +1,5 @@
 [
-  { "longitude": 139.7671, "latitude": 35.6811, "height": 300, "//name": "東京" },
+  { "longitude": 139.7671, "latitude": 35.6811, "height": 50, "//name": "東京" },
   { "longitude": 139.7705, "latitude": 35.6922, "height": 200, "//point": "神田付近" },
   { "longitude": 139.7745, "latitude": 35.7025, "height": 1000, "//point": "秋葉原付近カーブ" },
   { "longitude": 139.7773, "latitude": 35.7138, "height": 400, "//name": "上野" },
