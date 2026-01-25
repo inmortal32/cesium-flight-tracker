@@ -67,7 +67,7 @@
     // ===== Step 6/7: 飛行機モデル（Cesium ion Asset） =====
     // ここをあなたの Asset ID に置き換え
     //const airplaneAssetId = 0;
-    const airplaneAssetId = 4380945;
+    const airplaneAssetId = 4380960;
 
     async function loadAirplane() {
       if (!airplaneAssetId || airplaneAssetId === 0) {
@@ -82,18 +82,7 @@
           new Cesium.TimeInterval({ start, stop })
         ]),
         position: positionProperty,
-        model: { uri: airplaneUri, nodeTransformations: {
-      '__root__': new Cesium.NodeTransformationProperty({
-        rotation: new Cesium.CallbackProperty(() => {
-          // Z軸（垂直軸）を中心に90度回転させる
-          return Cesium.Quaternion.fromAxisAngle(
-            Cesium.Cartesian3.UNIT_Z,
-            Cesium.Math.toRadians(-90) // ここを -90 や 180 に変えて調整
-          );
-        }, false)
-      })
-    }
-  },
+        model: { uri: airplaneUri },
         orientation: new Cesium.VelocityOrientationProperty(positionProperty),
         path: new Cesium.PathGraphics({ width: 3 })
       });
