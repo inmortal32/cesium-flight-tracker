@@ -1,10 +1,10 @@
 [
   { "longitude": 139.7671, "latitude": 35.6811, "height": 350.0, "//name": "東京" },
-  { "longitude": 139.7705, "latitude": 35.6922, "height": 350.0, "//point": "神田付近" },
-  { "longitude": 139.7745, "latitude": 35.7025, "height": 350.0, "//point": "秋葉原付近カーブ" },
+  { "longitude": 139.7705, "latitude": 35.6922, "height": 300.0, "//point": "神田付近" },
+  { "longitude": 139.7745, "latitude": 35.7025, "height": 250.0, "//point": "秋葉原付近カーブ" },
   { "longitude": 139.7773, "latitude": 35.7138, "height": 350.0, "//name": "上野" },
   { "longitude": 139.7725, "latitude": 35.7325, "height": 4000.0, "//point": "日暮里付近" },
-  { "longitude": 139.7545, "latitude": 35.7535, "height": 400.0, "//point": "王子付近" },
+  { "longitude": 139.7545, "latitude": 35.7535, "height": 300.0, "//point": "王子付近" },
   { "longitude": 139.7210, "latitude": 35.7775, "height": 400.0, "//point": "赤羽付近" },
   { "longitude": 139.6715, "latitude": 35.8265, "height": 400.0, "//point": "戸田付近" },
   { "longitude": 139.6385, "latitude": 35.8615, "height": 400.0, "//point": "武蔵浦和付近" },
