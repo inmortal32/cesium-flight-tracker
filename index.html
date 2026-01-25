@@ -82,7 +82,7 @@
           new Cesium.TimeInterval({ start, stop })
         ]),
         position: positionProperty,
-        model: { uri: airplaneUri, heightReference: Cesium.HeightReference.RELATIVE_TO_GROUND},
+        model: { uri: airplaneUri },
         orientation: new Cesium.VelocityOrientationProperty(positionProperty),
         path: new Cesium.PathGraphics({ width: 3 })
       });
