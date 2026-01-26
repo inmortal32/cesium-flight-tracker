@@ -9,14 +9,14 @@
   <link href="https://cesium.com/downloads/cesiumjs/releases/1.137/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 
-  <title>Cesium Flight Tracker (GitHub Pages / CDN)</title>
+  <title>Cesium Shinkansen Tracker (GitHub Pages / CDN)</title>
 </head>
 <body>
   <div id="cesiumContainer"></div>
 
   <script type="module">
     // ===== Step 1: Cesium ion Access Token（ここを書き換え） =====
-//    Cesium.Ion.defaultAccessToken = "YOUR_CESIUM_ION_ACCESS_TOKEN";
+    // Cesium.Ion.defaultAccessToken = "YOUR_CESIUM_ION_ACCESS_TOKEN";
     Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI2NTVmODlhMS1mMzk2LTRkOTQtYjkxYy04ZDhmYWVhMDQ1NzUiLCJpZCI6MzgxMDg4LCJpYXQiOjE3Njg4OTUzMTB9.1v95oUtSAAnqKgTq8bHacY5JDAPDjIuUHaYlI-4Gy-E";
 
     // ===== Step 2: Viewer + Terrain + OSM Buildings =====
@@ -28,7 +28,7 @@
     viewer.scene.primitives.add(osmBuildings);
 
     // ===== Step 4/5: flightData を外部JSON（flightData.json）から読み込み =====
-    const flightData = await (await fetch("./flightData.json")).json();
+    const flightData = await (await fetch("./shinkansenData.json")).json();
 
     // ===== Step 5: 時間設定（公式と同じ仮定：30秒刻み） =====
     const timeStepInSeconds = 30;
@@ -43,7 +43,7 @@
     viewer.clock.currentTime = start.clone();
     viewer.timeline.zoomTo(start, stop);
 
-    viewer.clock.multiplier = 3;   // 50倍速（公式）
+    viewer.clock.multiplier = 25;   // 25倍速
     viewer.clock.shouldAnimate = true;
 
     // ===== Step 5: 時系列位置（SampledPositionProperty） =====
@@ -64,33 +64,32 @@
       });
     }
 
-    // ===== Step 6/7: 飛行機モデル（Cesium ion Asset） =====
+    // ===== Step 6/7: 新幹線モデル（Cesium ion Asset） =====
     // ここをあなたの Asset ID に置き換え
-    //const airplaneAssetId = 0;
-    const airplaneAssetId = 4380960;
+    const shinkansenAssetId = 4380960;
 
-    async function loadAirplane() {
-      if (!airplaneAssetId || airplaneAssetId === 0) {
-        console.warn("airplaneAssetId が 0 のままです。Cesium ion の Asset ID を設定してください。");
+    async function loadShinkansen() {
+      if (!shinkansenAssetId || shinkansenAssetId === 0) {
+        console.warn("shinkansenAssetId が 0 のままです。Cesium ion の Asset ID を設定してください。");
         return;
       }
 
-      const airplaneUri = await Cesium.IonResource.fromAssetId(airplaneAssetId);
+      const shinkansenUri = await Cesium.IonResource.fromAssetId(shinkansenAssetId);
 
-      const airplane = viewer.entities.add({
+      const shinkansen = viewer.entities.add({
         availability: new Cesium.TimeIntervalCollection([
           new Cesium.TimeInterval({ start, stop })
         ]),
         position: positionProperty,
-        model: { uri: airplaneUri, scale: 100.0 },
+        model: { uri: shinkansenUri, scale: 50.0 },
         orientation: new Cesium.VelocityOrientationProperty(positionProperty),
         path: new Cesium.PathGraphics({ width: 3 })
       });
 
-      viewer.trackedEntity = airplane;
+      viewer.trackedEntity = shinkansen;
     }
 
-    loadAirplane();
+    loadShinkansen();
   </script>
 </body>
 </html>
